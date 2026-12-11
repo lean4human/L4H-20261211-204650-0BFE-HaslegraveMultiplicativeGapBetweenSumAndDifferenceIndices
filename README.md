@@ -1,3 +1,24 @@
+# Haslegrave’s question on the multiplicative gap between the sum and difference indices
+
+## Original statement
+
+Does there exist a real constant $\alpha>1$ such that for every $B\in\mathbb{N}$ there is a finite simple graph $G$ satisfying both of the following inequalities?
+$$
+\operatorname{sum}(G)>B
+\qquad\text{and}\qquad
+\operatorname{dif}(G)\ge (1+\alpha)\left\lceil\frac{\operatorname{sum}(G)}{2}\right\rceil
+$$
+
+## Source or original work
+
+John Haslegrave. Sum index, difference index and exclusive sum number of graphs. arXiv version three, 2023. Section Five, Question Five dot Two, printed and PDF page nine.
+
+## Definitions and assumptions
+
+For a finite simple graph $G$, consider injective vertex labellings $f\colon V(G)\to\mathbb{Z}$. The sum index $\operatorname{sum}(G)$ is the minimum, over all such labellings, of the number of distinct values of $f(u)+f(v)$ on edges $uv\in E(G)$. The difference index $\operatorname{dif}(G)$ is the minimum, over all such labellings, of the number of distinct values of $|f(u)-f(v)|$ on edges $uv\in E(G)$. The two minima are taken independently.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
