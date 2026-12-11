@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a finite simple graph $G$, consider injective vertex labellings $f\\colon V(G)\\to\\mathbb{Z}$.",
+      "id": "finite-graph-and-integer-labelling",
+      "lean_fragment": "  let attainableCounts (n : ℕ) (G : SimpleGraph (Fin n))\n      (edgeValue : ℤ → ℤ → ℤ) : Set ℕ :=\n    {k | ∃ f : Fin n → ℤ, Function.Injective f ∧\n      Set.ncard {x : ℤ | ∃ u v : Fin n, G.Adj u v ∧ edgeValue (f u) (f v) = x} = k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sum index $\\operatorname{sum}(G)$ is the minimum, over all such labellings, of the number of distinct values of $f(u)+f(v)$ on edges $uv\\in E(G)$.",
+      "id": "sum-index-minimum",
+      "lean_fragment": "IsLeast (attainableCounts n G (fun a b => a + b)) s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The difference index $\\operatorname{dif}(G)$ is the minimum, over all such labellings, of the number of distinct values of $|f(u)-f(v)|$ on edges $uv\\in E(G)$. The two minima are taken independently.",
+      "id": "difference-index-minimum",
+      "lean_fragment": "IsLeast (attainableCounts n G (fun a b => |a - b|)) d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a real constant $\\alpha>1$ such that for every $B\\in\\mathbb{N}$ there is a finite simple graph $G$ satisfying both of the following inequalities?\n$$\n\\operatorname{sum}(G)>B",
+      "id": "uniform-constant-and-unbounded-sum-index",
+      "lean_fragment": "  ∃ α : ℝ, 1 < α ∧\n    ∀ B : ℕ, ∃ n : ℕ, ∃ G : SimpleGraph (Fin n), ∃ s d : ℕ,\n      IsLeast (attainableCounts n G (fun a b => a + b)) s ∧\n      IsLeast (attainableCounts n G (fun a b => |a - b|)) d ∧\n      B < s ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{dif}(G)\\ge (1+\\alpha)\\left\\lceil\\frac{\\operatorname{sum}(G)}{2}\\right\\rceil",
+      "id": "multiplicative-difference-bound",
+      "lean_fragment": "(1 + α) * (((s + 1) / 2 : ℕ) : ℝ) ≤ (d : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9d5e852bcff1df958afe3e1b0804bee491ad2f21",
+  "reading": {
+    "en": {
+      "contribution": "The question asks whether one real constant strictly greater than one works for arbitrarily large sum indices. The difference index must be at least the product of one plus that constant and half the sum index rounded up.",
+      "credit": "John Haslegrave posed the question in the third arXiv version of his paper and states both index definitions in its introduction.",
+      "motivation": "The paper constructs graphs with an unbounded additive excess of the difference index over half the sum index rounded up. The relative excess in those examples is small.",
+      "statement": "Does there exist a real constant $\\alpha>1$ such that for every $B\\in\\mathbb{N}$ there is a finite simple graph $G$ satisfying both of the following inequalities?\n$$\n\\operatorname{sum}(G)>B\n\\qquad\\text{and}\\qquad\n\\operatorname{dif}(G)\\ge (1+\\alpha)\\left\\lceil\\frac{\\operatorname{sum}(G)}{2}\\right\\rceil\n$$",
+      "title": "Haslegrave’s question on the multiplicative gap between the sum and difference indices"
+    },
+    "zh": {
+      "contribution": "原题问能否选定一个大于一的实常数，使和指标任意大的图仍满足差指标至少为两量之积。这两量是一加该常数与和指标的一半向上取整所得的整数。",
+      "credit": "约翰·哈斯尔格雷夫在论文的 arXiv 第三版提出此问，并在引言给出两个图指标的定义。",
+      "motivation": "原论文构造了差指标比和指标的一半向上取整大任意多的图，这些例子的相对差距很小。",
+      "statement": "是否存在实常数 $\\alpha>1$，使得对每个 $B\\in\\mathbb{N}$，都存在有限简单图 $G$ 满足下列条件？\n$$\n\\operatorname{sum}(G)>B\n,\\qquad\n\\operatorname{dif}(G)\\ge (1+\\alpha)\\left\\lceil\\frac{\\operatorname{sum}(G)}{2}\\right\\rceil\n$$",
+      "title": "Haslegrave 关于和指标与差指标乘法差距的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-204650-0BFE-HaslegraveMultiplicativeGapBetweenSumAndDifferenceIndices",
+  "review_scope": {
+    "boundary_cases": "Graphs with no edge have both indices zero and fail every permitted strict threshold. Rounding half the sum index handles both parities.",
+    "correspondence": {
+      "conclusion": "The difference index of the selected graph is at least the product of one plus the constant and half its sum index rounded up.",
+      "correspondence": "Finite initial segments represent all finite vertex sets. The two least element conditions encode independent minima, and natural division implements rounding before the real comparison.",
+      "definitions": "Page one counts the distinct sums and the distinct absolute differences of adjacent vertex labels, minimizing each count separately over injective integer labellings.",
+      "hypotheses": "Take a single real constant strictly greater than one. For every natural threshold choose a finite simple graph with sum index strictly above that threshold.",
+      "reviewer": "site-review-WLlm_6Nxs0Fh2b7gQpNSeK11uv956oVVqvpnruHbspA",
+      "scope": "The target expresses the affirmative answer to the numbered question in the third arXiv version. The bipartite additive question, the universal upper bound conjecture and the exclusive sum question have their own statements.",
+      "source_statement": "John Haslegrave’s second question in Section Five on page nine asks for a single real constant greater than one and graphs with arbitrarily large sum index meeting the stated lower bound."
+    },
+    "dependencies": "The proposition uses Mathlib for finite simple graphs, integer labels, set cardinality, least elements, rounding by natural division and real comparison.",
+    "domains": "The constant is real, the threshold and graph order are natural numbers, and the vertex labels are integers. The graph is simple with a finite vertex set.",
+    "nonvacuity": "The finite graph admits an injective integer labelling and both attainable natural minima exist. The unbounded thresholds and the positive rounded half give a genuine restriction on witnesses.",
+    "preparer": "site-publication-9d5e852bcff1df958afe3e1b0804bee491ad2f21",
+    "reviewer": "site-review-WLlm_6Nxs0Fh2b7gQpNSeK11uv956oVVqvpnruHbspA",
+    "source_sha256": "f9b2d48b6bdcf615ed1d2debea37f71736ed5162213457e12cf3b4937a7a7d51",
+    "target_digest": "d6a54333442bc18fcf66ba12f3788a2e26799fb8a5db44cc78e4c63013368e76"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "John Haslegrave"
+    ],
+    "locator": "Section Five, Question Five dot Two, printed and PDF page nine.",
+    "path": "README.md",
+    "prior_credit": "John Haslegrave posed the question in the cited version of the paper.",
+    "revision": "9d5e852bcff1df958afe3e1b0804bee491ad2f21",
+    "sha256": "f9b2d48b6bdcf615ed1d2debea37f71736ed5162213457e12cf3b4937a7a7d51"
+  },
+  "source_digest": "f9b2d48b6bdcf615ed1d2debea37f71736ed5162213457e12cf3b4937a7a7d51",
+  "sources": {
+    "README.md": {
+      "sha256": "f9b2d48b6bdcf615ed1d2debea37f71736ed5162213457e12cf3b4937a7a7d51"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let attainableCounts (n : ℕ) (G : SimpleGraph (Fin n))\n      (edgeValue : ℤ → ℤ → ℤ) : Set ℕ :=\n    {k | ∃ f : Fin n → ℤ, Function.Injective f ∧\n      Set.ncard {x : ℤ | ∃ u v : Fin n, G.Adj u v ∧ edgeValue (f u) (f v) = x} = k}\n  ∃ α : ℝ, 1 < α ∧\n    ∀ B : ℕ, ∃ n : ℕ, ∃ G : SimpleGraph (Fin n), ∃ s d : ℕ,\n      IsLeast (attainableCounts n G (fun a b => a + b)) s ∧\n      IsLeast (attainableCounts n G (fun a b => |a - b|)) d ∧\n      B < s ∧\n      (1 + α) * (((s + 1) / 2 : ℕ) : ℝ) ≤ (d : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "d6a54333442bc18fcf66ba12f3788a2e26799fb8a5db44cc78e4c63013368e76"
+  },
+  "target_id": "proposition"
+}

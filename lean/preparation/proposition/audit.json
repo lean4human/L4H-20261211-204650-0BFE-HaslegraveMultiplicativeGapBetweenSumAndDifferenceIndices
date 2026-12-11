@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Edgeless graphs have empty edge value sets. Any isolated vertices still receive labels as part of the injection.",
+      "clause": "finite-graph-and-integer-labelling",
+      "conclusion": "A count is attainable exactly when it is the cardinality of the edge value set for some admissible labelling.",
+      "definitions": "A finite vertex set is represented by a finite initial segment. Adjacency selects precisely the endpoints of edges.",
+      "dependencies": "This clause uses finite graph adjacency, function injectivity and finite set cardinality as supplied by Mathlib.",
+      "hypotheses": "The source assumes a finite simple graph and an injective map of its vertices into the integers, as encoded by the graph type and injectivity.",
+      "nonvacuity": "The natural vertex indices give an integer injection, and only finitely many pairs contribute edge values.",
+      "quantifiers": "For the selected finite graph and edge value function, an attainable count requires an injective labelling of the whole vertex set.",
+      "scope_and_credit": "Section One on the first page of John Haslegrave’s paper specifies this graph and labelling class for both indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sum index is zero for edgeless graphs. Commutativity identifies the sums from the two endpoint orders of an edge.",
+      "clause": "sum-index-minimum",
+      "conclusion": "The sum index is attained by some labelling and is at most every count obtained from an admissible labelling.",
+      "definitions": "For each labelling, the operation adds the endpoint labels on each edge and the result set retains each distinct integer sum once.",
+      "dependencies": "The shared attainable count definition is specialized to integer addition and the least element relation on natural numbers.",
+      "hypotheses": "The graph is finite and simple, the vertex labelling is injective, and each contributing pair is adjacent.",
+      "nonvacuity": "Every finite graph admits an injective integer labelling. Its nonempty set of attainable natural counts has a least element.",
+      "quantifiers": "The least element ranges over all counts realized by injective integer labellings of the fixed graph with the sum operation fixed.",
+      "scope_and_credit": "Haslegrave states the definition on page one and credits Harrington and Wong with introducing the sum index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty edge set gives count zero. Absolute value identifies the two orders of an edge, and injectivity excludes zero on any edge.",
+      "clause": "difference-index-minimum",
+      "conclusion": "The difference index is the attained least count for the absolute difference operation. Its minimizer is chosen independently of the sum minimizer.",
+      "definitions": "For every edge the operation takes the absolute difference of the endpoint labels. Cardinality counts the distinct values.",
+      "dependencies": "The shared count definition is specialized to absolute difference on integers and the least element relation on natural numbers.",
+      "hypotheses": "Both labels come from the same injective integer labelling used for the given count, and the contributing endpoints are adjacent.",
+      "nonvacuity": "A finite vertex set admits an integer injection, so the set of attainable natural counts for this operation has a minimum.",
+      "quantifiers": "The least element ranges over all counts realized by injective integer labellings with the absolute difference operation fixed.",
+      "scope_and_credit": "Haslegrave gives the definition on page one and credits Harrington, Henninger-Voss, Karhadkar, Robinson and Wong with introducing the difference index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The threshold zero is included. Every witness has positive sum index and hence an edge, so edgeless graphs fail the threshold.",
+      "clause": "uniform-constant-and-unbounded-sum-index",
+      "conclusion": "The witness graph has sum index strictly above the chosen bound, expressing the requirement of arbitrarily large sum index.",
+      "definitions": "The natural graph order determines the finite vertex set. The least attainable counts are the two indices of the chosen graph.",
+      "dependencies": "This clause uses the two least attainable count conditions and the strict natural order on the bound and the sum index.",
+      "hypotheses": "The constant must strictly exceed one and serve for every threshold. Finite simple graphs of any finite order are in scope.",
+      "nonvacuity": "Natural thresholds are unbounded. A collection with bounded sum index cannot meet the strict bound for every threshold.",
+      "quantifiers": "One real constant is chosen first. For every natural threshold, a finite graph and its two attained indices are then chosen.",
+      "scope_and_credit": "The fixed constant and arbitrarily large sum index belong to Haslegrave’s independently numbered second question in Section Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an even sum index the rounded half is exactly half. For an odd sum index the rounding increases that half to the next integer.",
+      "clause": "multiplicative-difference-bound",
+      "conclusion": "The difference index is at least the product of one plus the constant and the rounded half of the sum index. Equality at the lower bound is allowed.",
+      "definitions": "Adding one and dividing by two in the naturals gives the ceiling of half the sum index. The rounded value and the difference index are cast to reals.",
+      "dependencies": "This clause uses rounding by natural division, coercions of natural numbers into the reals, and real multiplication and order.",
+      "hypotheses": "The previously chosen real constant strictly exceeds one and the witness graph already meets the positive sum index requirement.",
+      "nonvacuity": "The strict threshold forces the rounded half to be positive, so each witness must meet a genuine multiplicative lower bound.",
+      "quantifiers": "The inequality uses the same constant for every threshold and the two independently minimized indices of the graph chosen at that threshold.",
+      "scope_and_credit": "Haslegrave prints both the multiplier of one plus the constant and the weak lower inequality in the numbered question on page nine.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "62d1b7d8120f54759ede23056bfa7b4a5bff469f8e3c2afea20e91b5425eb5f0",
+  "repository": "lean4human/L4H-20261211-204650-0BFE-HaslegraveMultiplicativeGapBetweenSumAndDifferenceIndices",
+  "reviewer_operation": "site-review-WLlm_6Nxs0Fh2b7gQpNSeK11uv956oVVqvpnruHbspA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page one specifies the graph and label domains, edge operations and the two minima. The numbered question on page nine supplies the single constant, the unbounded sum index and the exact lower bound. Every obligation has a matching excerpt from the frozen manuscript and a matching fragment of the frozen Lean declaration.",
+  "source_digest": "f9b2d48b6bdcf615ed1d2debea37f71736ed5162213457e12cf3b4937a7a7d51",
+  "target_id": "proposition"
+}
