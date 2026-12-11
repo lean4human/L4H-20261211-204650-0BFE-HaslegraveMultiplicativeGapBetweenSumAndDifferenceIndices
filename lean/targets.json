@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-204650-0BFE-HaslegraveMultiplicativeGapBetweenSumAndDifferenceIndices",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a real constant $\\alpha>1$ such that for every $B\\in\\mathbb{N}$ there is a finite simple graph $G$ satisfying both of the following inequalities?\n$$\n\\operatorname{sum}(G)>B\n\\qquad\\text{and}\\qquad\n\\operatorname{dif}(G)\\ge (1+\\alpha)\\left\\lceil\\frac{\\operatorname{sum}(G)}{2}\\right\\rceil\n$$",
+          "title": "Haslegrave’s question on the multiplicative gap between the sum and difference indices",
+          "value": "Asks whether, for graphs of arbitrarily large sum index, the ratio of the difference index to the ceiling of half the sum index can exceed two by at least a fixed positive amount."
+        },
+        "zh": {
+          "statement": "是否存在实常数 $\\alpha>1$，使得对每个 $B\\in\\mathbb{N}$，都存在有限简单图 $G$ 满足下列条件？\n$$\n\\operatorname{sum}(G)>B\n,\\qquad\n\\operatorname{dif}(G)\\ge (1+\\alpha)\\left\\lceil\\frac{\\operatorname{sum}(G)}{2}\\right\\rceil\n$$",
+          "title": "Haslegrave 关于和指标与差指标乘法差距的问题",
+          "value": "考察在和指标任意大的图中，差指标与和指标除以二向上取整之比能否比二至少大一个固定的正量。"
+        }
+      },
+      "source": {
+        "authors": [
+          "John Haslegrave"
+        ],
+        "locator": "Section Five, Question Five dot Two, printed and PDF page nine.",
+        "path": "README.md",
+        "prior_credit": "John Haslegrave posed the question in the cited version of the paper.",
+        "revision": "9d5e852bcff1df958afe3e1b0804bee491ad2f21",
+        "sha256": "f9b2d48b6bdcf615ed1d2debea37f71736ed5162213457e12cf3b4937a7a7d51"
+      },
+      "state": "preparing",
+      "target_digest": "d6a54333442bc18fcf66ba12f3788a2e26799fb8a5db44cc78e4c63013368e76"
+    }
+  }
 }
