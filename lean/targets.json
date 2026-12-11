@@ -24,6 +24,30 @@
           "value": "考察在和指标任意大的图中，差指标与和指标除以二向上取整之比能否比二至少大一个固定的正量。"
         }
       },
+      "review": {
+        "boundary_cases": "Graphs with no edge have both indices zero and fail every permitted strict threshold. Rounding half the sum index handles both parities.",
+        "correspondence": {
+          "conclusion": "The difference index of the selected graph is at least the product of one plus the constant and half its sum index rounded up.",
+          "correspondence": "Finite initial segments represent all finite vertex sets. The two least element conditions encode independent minima, and natural division implements rounding before the real comparison.",
+          "definitions": "Page one counts the distinct sums and the distinct absolute differences of adjacent vertex labels, minimizing each count separately over injective integer labellings.",
+          "hypotheses": "Take a single real constant strictly greater than one. For every natural threshold choose a finite simple graph with sum index strictly above that threshold.",
+          "reviewer": "site-review-WLlm_6Nxs0Fh2b7gQpNSeK11uv956oVVqvpnruHbspA",
+          "scope": "The target expresses the affirmative answer to the numbered question in the third arXiv version. The bipartite additive question, the universal upper bound conjecture and the exclusive sum question have their own statements.",
+          "source_statement": "John Haslegrave’s second question in Section Five on page nine asks for a single real constant greater than one and graphs with arbitrarily large sum index meeting the stated lower bound."
+        },
+        "dependencies": "The proposition uses Mathlib for finite simple graphs, integer labels, set cardinality, least elements, rounding by natural division and real comparison.",
+        "domains": "The constant is real, the threshold and graph order are natural numbers, and the vertex labels are integers. The graph is simple with a finite vertex set.",
+        "evidence": {
+          "audit_sha256": "d6f848532b427c870c8c99af04ee99e3eca7284a669c6d0817bd7d989f48fc04",
+          "owner_pull_request": 1,
+          "proposal_sha256": "62d1b7d8120f54759ede23056bfa7b4a5bff469f8e3c2afea20e91b5425eb5f0"
+        },
+        "nonvacuity": "The finite graph admits an injective integer labelling and both attainable natural minima exist. The unbounded thresholds and the positive rounded half give a genuine restriction on witnesses.",
+        "preparer": "site-publication-9d5e852bcff1df958afe3e1b0804bee491ad2f21",
+        "reviewer": "site-review-WLlm_6Nxs0Fh2b7gQpNSeK11uv956oVVqvpnruHbspA",
+        "source_sha256": "f9b2d48b6bdcf615ed1d2debea37f71736ed5162213457e12cf3b4937a7a7d51",
+        "target_digest": "d6a54333442bc18fcf66ba12f3788a2e26799fb8a5db44cc78e4c63013368e76"
+      },
       "source": {
         "authors": [
           "John Haslegrave"
@@ -34,7 +58,7 @@
         "revision": "9d5e852bcff1df958afe3e1b0804bee491ad2f21",
         "sha256": "f9b2d48b6bdcf615ed1d2debea37f71736ed5162213457e12cf3b4937a7a7d51"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d6a54333442bc18fcf66ba12f3788a2e26799fb8a5db44cc78e4c63013368e76"
     }
   }
